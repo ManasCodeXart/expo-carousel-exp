@@ -2,8 +2,11 @@
 
 A ring-shaped image carousel built with Expo and React Native. Swipe sideways and the cards travel around the ring; the front card bends like a turning page through a Skia shader, over a blurred copy of the same images.
 
-<!-- Hero GIF placeholder: replace hero.gif with a recording of the carousel. -->
-![hero.gif](hero.gif)
+
+https://github.com/user-attachments/assets/bb8c6c61-c9ec-48a9-bab7-4d619bff85a5
+
+
+
 
 ## ⚙️ Installation
 
