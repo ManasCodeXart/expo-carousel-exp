@@ -1,56 +1,43 @@
-# Welcome to your Expo app 👋
+# expo-carousel-exp
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A ring-shaped image carousel built with Expo and React Native. Swipe sideways and the cards travel around the ring; the front card bends like a turning page through a Skia shader, over a blurred copy of the same images.
 
-## Get started
+<!-- Hero GIF placeholder: replace hero.gif with a recording of the carousel. -->
+![hero.gif](hero.gif)
 
-1. Install dependencies
+## ⚙️ Installation
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+The carousel isn't an npm package — it's source you bring into your own app. Take `src/components/`, `src/hooks/useVortexCarouselGesture.ts`, and `src/constants/scaling.ts`, and keep the `@/*` → `src/*` path alias those files rely on (or adjust the imports). Then:
 
 ```bash
-npm run reset-project
+npx expo install react-native-reanimated react-native-worklets react-native-gesture-handler react-native-safe-area-context expo-blur expo-image @shopify/react-native-skia
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+`react-native-worklets` is a separate, required install alongside Reanimated 4. The carousel also expects a `GestureHandlerRootView` around the app and a `SafeAreaProvider` above it (Expo Router supplies the latter for routes; see the demo's `src/app/_layout.tsx` for the former).
 
-### Other setup steps
+## 🚀 Usage
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```tsx
+import { VortexCarousel } from "@/components/VortexCarousel";
+import { cards } from "@/data/mockdata";
 
-## Learn more
+export default function Index() {
+  return <VortexCarousel data={cards} />;
+}
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Each item needs an `id` and an `image`. Swiping rotates the ring and letting go settles it onto the nearest card with a spring. If you need to know which card ended up in front, `onIndexChange` receives its index in `data`; if you'd rather drive the ring yourself, hand the component a `rotation` shared value and it will drag and settle through yours.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Two behaviours worth knowing before you wire it up: with fewer than 10 items the list loops around the back of the ring to fill 10 slots, and cards aren't tappable — sideways dragging is the only interaction.
 
-## Join the community
+## 🔧 Tuning it
 
-Join our community of developers creating universal apps.
+- Images — the `data` prop; demo posters live in `src/data/mockdata.ts`
+- Card dimensions, ring size, background blur, and the settle spring — props on `VortexCarousel`, typed in `src/components/vortexCarouselTypes.ts` with defaults in `src/components/vortexCarouselConstants.ts`
+- How cards are positioned around the ring — `src/components/vortexCarouselGeometry.ts`
+- How a swipe becomes rotation — `src/hooks/useVortexCarouselGesture.ts`
+- The page-bend effect — `src/components/pageCurlShader.ts`
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## 🧱 Stack
+
+Expo SDK 58 · React Native 0.88 · Reanimated 4 · Gesture Handler 3.3 · Skia 2.14 · expo-blur · expo-image · TypeScript 6

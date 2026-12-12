@@ -1,0 +1,26 @@
+import { verticalScale } from '@/constants/scaling';
+
+export const CARD_ASPECT_RATIO = 0.62;
+export const CARD_WIDTH_RATIO = 0.72;
+export const CARD_HEIGHT_FIT_RATIO = 0.9;
+export const CARD_MAX_WIDTH = verticalScale(360);
+export const CARD_GAP = verticalScale(18);
+export const CARD_RADIUS = verticalScale(38);
+export const MIN_RING_SLOTS = 10;
+export const CARD_BOX_SHADOW = `0px ${verticalScale(16)}px ${verticalScale(28)}px rgba(0, 0, 0, 0.5)`;
+export const VORTEX_RADIUS_RATIO = 1.15;
+export const VORTEX_PERSPECTIVE = 1200;
+export const VERTICAL_ARC_RATIO = 0.5;
+export const MIN_SCALE = 0.35;
+export const MIN_OPACITY = 0.5;
+export const Z_INDEX_DEPTH_LEVELS = 50;
+export const CURL_MAX_PROGRESS = 0.85;
+export const SETTLE_STIFFNESS = 36;
+export const SETTLE_DAMPING = 10.5;
+export const SETTLE_MASS = 1;
+export const SETTLE_PROJECTION_SECONDS = 0.22;
+export const MAX_PROJECTED_STEPS = 1.6;
+export const MAX_SETTLE_STEPS_PER_SECOND = 12;
+export const DRAG_INTERVALS_PER_STEP = 1;
+export const BACKGROUND_SCALE = 1.35;
+export const BACKGROUND_BLUR_INTENSITY = 50;
